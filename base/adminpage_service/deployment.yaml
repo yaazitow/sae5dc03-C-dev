@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: adminpage-deployment
+  labels:
+    app: adminpage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: adminpage
+  template:
+    metadata:
+      name: adminpage
+      labels:
+        app: adminpage
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "5000"
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry-secret
+      containers:
+        - name: adminpage
+          image: gricad-registry.univ-grenoble-alpes.fr/iut_rt/but3/sae5dc03-contapp/sae5dc03-c/adminpageservice
+          imagePullPolicy: Always
+          env:
+            - name: admin_user
+              valueFrom:
+                secretKeyRef:
+                  name: admin-page
+                  key: admin_username
+            - name: admin_password
+              valueFrom:
+                secretKeyRef:
+                  name: admin-page
+                  key: admin_password
+            - name: DB_HOST
+              value: redis-service-adminpage
+            - name: DB_PORT
+              value: "6379"
+            - name: DB_NUM
+              value: "0"
+            - name: POSTGRES_DB
+              value: "customers"
+            - name: POSTGRES_HOST
+              value: "customers-db-service"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: POSTGRES_PASSWORD
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: POSTGRES_USER
+              value: "admin"
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always

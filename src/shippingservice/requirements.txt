@@ -1,0 +1,4 @@
+asyncio
+jsonschema
+nats-py
+uvicorn

@@ -1,0 +1,4 @@
+namespace: rapidtradeco
+resources:
+  - deployment.yaml
+  - service.yaml

@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-deployment
+  labels:
+    app: checkout
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      name: checkout
+      labels:
+        app: checkout
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "5000"
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry-secret
+      containers:
+        - name: checkout
+          image: gricad-registry.univ-grenoble-alpes.fr/iut_rt/but3/sae5dc03-contapp/sae5dc03-c/checkoutservice
+
+          imagePullPolicy: Always
+          env:
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: CHECKOUT_SERVICE_API
+
+            - name: NATS_HOST
+              value: nats
+            - name: NATS_PORT
+              value: "4222"
+
+            - name: CARTSERVICE_URL
+              value: cart-service
+            - name: CARTSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: CART_SERVICE_API
+
+            - name: CUSTOMERSSERVICE_URL
+              value: customers-service
+            - name: CUSTOMERSSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: CUSTOMERS_SERVICE_API
+
+            - name: PRODUCTCATALOGSERVICE_URL
+              value: productcatalog-service
+            - name: PRODUCTCATALOGSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: PRODUCTS_CATALOG_SERVICE_API
+
+            - name: PAYMENTSERVICE_URL
+              value: payment-service
+            - name: PAYMENTSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: PAYMENT_SERVICE_API
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always

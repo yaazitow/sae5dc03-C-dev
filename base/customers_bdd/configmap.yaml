@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  customers.sql: "DROP TABLE IF EXISTS customers;\r\nCREATE TABLE customers(\r\n    name
+    VARCHAR(255) NOT NULL ,\r\n    phone VARCHAR(10),\r\n    email VARCHAR(50) NOT
+    NULL ,\r\n    address TEXT,\r\n    city VARCHAR(50),\r\n    postalzip VARCHAR(5),\r\n
+    \   password VARCHAR(60) NOT NULL,\r\n    id INTEGER PRIMARY KEY NOT NULL\r\n);"
+kind: ConfigMap
+metadata:
+  name: customers-sql

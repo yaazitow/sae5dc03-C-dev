@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cart-deployment
+  labels:
+    app: cart
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cart
+  template:
+    metadata:
+      name: cart
+      labels:
+        app: cart
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "5000"
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry-secret
+      containers:
+        - name: cart
+          image: gricad-registry.univ-grenoble-alpes.fr/iut_rt/but3/sae5dc03-contapp/sae5dc03-c/cartservice
+          imagePullPolicy: Always
+          env:
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: CART_SERVICE_API
+            - name: DB_HOST
+              value: redis-service
+            - name: DB_PORT
+              value: "6379"
+            - name: DB_NUM
+              value: "0"
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always

@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  #- namespaces.yaml
+  - secrets.yaml
+  - istio/
+  - auth_service/
+  - cart_service/
+  - checkout_service/
+  - customers_service/
+  - customers_bdd/
+  - email_order_service/
+  - frontend_service/
+  - payment_service/
+  - product_bdd/
+  - product_catalog_service/
+  - shipping_service/
+  - redis_bdd/

@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customers-deployment
+  labels:
+    app: customers-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: customers-deployment
+  template:
+    metadata:
+      name: customers-deployment
+      labels:
+        app: customers-deployment
+    spec:
+      containers:
+        - name: customers-deployment
+          image: iut1r-registry.univ-grenoble-alpes.fr/sae5dc03/customersservice
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: CUSTOMERS_POSTGRES_API
+
+            - name: POSTGRES_HOST
+              value: customers-db-service
+
+            - name: POSTGRES_PORT
+              value: "5432"
+
+            - name: POSTGRES_DB
+              value: customers
+
+            - name: POSTGRES_USER
+              value: admin
+
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: POSTGRES_PASSWORD
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always

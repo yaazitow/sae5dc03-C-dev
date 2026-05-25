@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+redis
+requests
+jsonschema
+nats-py
+prometheus-client
+prometheus_fastapi_instrumentator

@@ -1,0 +1,53 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: rapidtradeco-dev
+  name: gitlab-runner-deployer
+rules:
+- apiGroups: ["", "apps"]
+  resources: ["*"]
+  verbs: ["*"]
+- apiGroups: ["networking.istio.io"]
+  resources: ["*"]
+  verbs: ["*"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  namespace: rapidtradeco-dev
+  name: gitlab-runner-binding
+subjects:
+- kind: ServiceAccount
+  name: default
+  namespace: gitlab-runner
+roleRef:
+  kind: Role
+  name: gitlab-runner-deployer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: rapidtradeco-prod
+  name: gitlab-runner-deployer
+rules:
+- apiGroups: ["", "apps"]
+  resources: ["*"]
+  verbs: ["*"]
+- apiGroups: ["networking.istio.io"]
+  resources: ["*"]
+  verbs: ["*"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  namespace: rapidtradeco-prod
+  name: gitlab-runner-binding
+subjects:
+- kind: ServiceAccount
+  name: default
+  namespace: gitlab-runner
+roleRef:
+  kind: Role
+  name: gitlab-runner-deployer
+  apiGroup: rbac.authorization.k8s.io

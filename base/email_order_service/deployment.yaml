@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emailorder
+  labels:
+    app: emailorder
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: emailorder
+  template:
+    metadata:
+      name: emailorder
+      labels:
+        app: emailorder
+    spec:
+      containers:
+        - name: emailorder
+          image: iut1r-registry.univ-grenoble-alpes.fr/sae5dc03/emailorderservice
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NATS_HOST
+              value: nats
+            - name: NATS_PORT
+              value: "4222"
+            - name: SMTP_HOST
+              value: mailcatcher.mailcatcher.svc.cluster.local
+            - name: SMTP_PORT
+              value: "25"
+            - name: FROM_ADDR
+              value: "info@rapidtrade.com"
+            - name: NATS_SUBJECT
+              value: "order"
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always

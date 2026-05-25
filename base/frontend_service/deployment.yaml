@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  labels:
+    app: frontend-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-deployment
+  template:
+    metadata:
+      name: frontend-deployment
+      labels:
+        app: frontend-deployment
+    spec:
+      containers:
+        - name: frontend-deployment
+          image: iut1r-registry.univ-grenoble-alpes.fr/sae5dc03/frontend
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: AUTHSERVICE_URL
+              value: "auth-service"
+            - name: AUTHSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: AUTH_SERVICE_API
+                  name: global-secrets
+
+            - name: CARTSERVICE_URL
+              value: "cart-service"
+            - name: CARTSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: CART_SERVICE_API
+                  name: global-secrets
+
+            - name: CHECKOUTSERVICE_URL
+              value: "checkout-service"
+            - name: CHECKOUTSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: CHECKOUT_SERVICE_API
+                  name: global-secrets
+
+            - name: CUSTOMERSSERVICE_URL
+              value: "customers-service"
+            - name: CUSTOMERSSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: CUSTOMERS_SERVICE_API
+                  name: global-secrets
+
+            - name: PRODUCTCATALOGSERVICE_URL
+              value: "productcatalog-service"
+            - name: PRODUCTCATALOGSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: PRODUCTS_CATALOG_SERVICE_API
+                  name: global-secrets
+            - name: REDIS_URI
+              value : "tcp://redis-service:6379"
+          ports:
+            - containerPort: 80
+              protocol: TCP
+      restartPolicy: Always

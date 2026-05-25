@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RapidTradeCo - Accueil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #333;
+            letter-spacing: 1px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.2s ease;
+            width: 200px;
+        }
+
+        .btn-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border: none;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        .btn-item span {
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            padding: 1.5rem;
+            text-align: center;
+            background-color: #fff;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>RapidTradeCo</h1>
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="https://rapidtradeco.ddns.net/grafana" class="btn-item">
+                <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/grafana.png">
+                <span>Grafana</span>
+            </a>
+
+            <a href="commandes" class="btn-item">
+                <img src="https://emoji.aranja.com/emojis/apple/1f4e6.png">
+                <span>Commandes</span>
+            </a>
+
+            <a href="clients" class="btn-item">
+                <img src="	https://emoji.aranja.com/emojis/apple/1f464.png">
+                <span>Clients</span>
+            </a>
+
+            <a href="https://rapidtradeco.ddns.net/mailcatcher" class="btn-item">
+                <img src="https://mailcatcher.me/logo.png">
+                <span>MailCatcher</span>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        SAE5.DevCloud.03 Groupe C.
+    </footer>
+
+</body>
+</html>

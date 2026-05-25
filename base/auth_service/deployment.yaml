@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-deployment
+  labels:
+    app: auth-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-deployment
+  template:
+    metadata:
+      name: auth-deployment
+      labels:
+        app: auth-deployment
+    spec:
+      containers:
+        - name: auth-deployment
+          image: iut1r-registry.univ-grenoble-alpes.fr/sae5dc03/authservice
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: AUTH_SERVICE_API
+
+            - name: CUSTOMERSSERVICE_URL
+              value: "http://customers-service"
+
+            - name: CUSTOMERSSERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: global-secrets
+                  key: CUSTOMERS_SERVICE_API
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always

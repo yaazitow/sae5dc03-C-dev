@@ -1,0 +1,126 @@
+# loki-values.yaml pour Longhorn + PVC
+
+loki:
+  auth_enabled: false
+  
+  commonConfig:
+    replication_factor: 1
+    ring:
+      kvstore:
+        store: inmemory
+  storage:
+    bucketNames:
+      chunks: loki-chunks
+      ruler: loki-ruler
+      admin: loki-admin
+
+  # Schema config obligatoire
+  schemaConfig:
+    configs:
+      - from: "2024-01-01"
+        store: tsdb
+        object_store: filesystem
+        schema: v13
+        index:
+          prefix: loki_index_
+          period: 24h
+
+  # Storage configuration (filesystem pour Longhorn)
+  storageConfig:
+    filesystem:
+      directory: /loki/chunks
+
+  # Retention et limites
+  limits_config:
+    ingestion_rate_mb: 8
+    ingestion_burst_size_mb: 16
+    max_global_streams_per_user: 5000
+    reject_old_samples: true
+    reject_old_samples_max_age: 168h
+    retention_period: 168h  # 7 days
+
+  # Resources
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+
+# Deployment mode
+deploymentMode: SingleBinary
+write:
+  replicas: 0
+read:
+  replicas: 0
+backend:
+  replicas: 0
+ingester:
+  replicas: 0
+
+# Single binary config
+singleBinary:
+  replicas: 1
+
+# Persistence avec Longhorn (PVC dynamic)
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClassName: longhorn  # ✅ Utilise Longhorn au lieu de hostpath
+  accessModes:
+    - ReadWriteOnce
+
+# Service
+service:
+  type: NodePort
+  port: 3100
+  nodePort: 31000
+
+# Node selector pour worker
+nodeSelector:
+  node-role: worker
+
+# Disable unnecessary components
+promtail:
+  enabled: false
+grafana:
+  enabled: false
+prometheus:
+  enabled: false
+
+# Probes
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: http
+  initialDelaySeconds: 30
+  timeoutSeconds: 1
+
+livenessProbe:
+  httpGet:
+    path: /ready
+    port: http
+  initialDelaySeconds: 45
+  timeoutSeconds: 1
+
+# Security context
+securityContext:
+  fsGroup: 10001
+  runAsUser: 10001
+  runAsGroup: 10001
+
+# Disable caches et autres
+canary:
+  enabled: false
+gateway:
+  enabled: false
+results_cache:
+  enabled: false
+chunks_cache:
+  enabled: false
+memcached:
+  enabled: false
+memberlist:
+  service:
+    enabled: false

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RapidTradeCo - Commandes</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Styles repris exactement de main.html --- */
+        /* Reset et base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8f9fa;
+        }
+
+        /* En-tête */
+        header {
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .header-back {
+            color: #333;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        
+        .header-back:hover {
+            transform: translateX(-3px);
+            color: #000;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #333;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* Contenu principal - légèrement adapté pour le scroll */
+        main {
+            flex: 1; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Important pour que la liste commence en haut */
+            padding: 20px;
+        }
+
+        /* --- Styles pour la liste des commandes --- */
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            align-self: flex-start;
+            margin-bottom: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            color: #333;
+        }
+
+        /* Design "Carte" Dashboard */
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f4f4f4;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .order-ref {
+            font-weight: 700;
+            color: #2c3e50;
+            background-color: #eef2f5;
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+        .order-date {
+            color: #888;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .order-body {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #999;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 8px;
+        }
+
+        /* Infos client */
+        .info-row {
+            margin-bottom: 12px;
+            color: #444;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        /* Table des produits */
+        .product-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .product-row {
+            background-color: #fafbfc;
+        }
+        
+        .product-row td {
+            padding: 10px;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .product-row td:first-child {
+            border-left: 1px solid #f0f0f0;
+            border-top-left-radius: 6px;
+            border-bottom-left-radius: 6px;
+        }
+        
+        .product-row td:last-child {
+            border-right: 1px solid #f0f0f0;
+            border-top-right-radius: 6px;
+            border-bottom-right-radius: 6px;
+            text-align: right;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .qty-badge {
+            font-size: 0.85rem;
+            color: #666;
+            margin-left: 5px;
+        }
+
+        /* Total Footer */
+        .card-footer {
+            margin-top: 25px;
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .total-label {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #888;
+        }
+
+        .total-price {
+            color: #28a745; /* Vert pour le prix */
+        }
+
+        /* Empty State */
+        .empty-message {
+            text-align: center;
+            padding: 60px;
+            color: #aaa;
+            font-size: 1.1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        /* --- Footer repris de main.html --- */
+        footer {
+            padding: 1.5rem;
+            text-align: center;
+            background-color: #fff;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        /* FontAwesome Tweaks & Couleurs */
+        .back-link i { font-size: 0.9em; }
+        
+        /* Couleurs des icônes */
+        .order-ref i { color: #3b82f6; font-size: 0.95em; } /* Bleu */
+        .order-date i { color: #f59e0b; } /* Orange */
+        h3 i { color: #0ea5e9; margin-right: 5px; } /* Bleu clair */
+        
+        .info-row i { width: 25px; text-align: center; margin-top: 3px; }
+        .fa-id-card, .fa-user, .fa-user-circle { color: #8b5cf6; } /* Violet */
+        .fa-envelope { color: #ef4444; } /* Rouge */
+        .fa-phone { color: #10b981; } /* Vert */
+        .fa-map-marker-alt, .fa-map-pin { color: #f43f5e; } /* Rose */
+        .fa-road, .fa-city { color: #64748b; } /* Gris bleu */
+
+        .product-icon { color: #eab308; margin-right: 8px; } /* Jaune */
+        
+        .empty-message { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .empty-message i { font-size: 3rem; color: #e5e7eb; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="header-back" title="Retour à l'accueil">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1>RapidTradeCo - Commandes</h1>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Liste des commandes -->
+
+            {% for entry in orders %}
+            <div class="order-card">
+                <!-- En-tête : Référence et Date -->
+                <div class="order-header">
+                    <span class="order-ref">📋 {{ entry.order.reference }}</span>
+                    <span class="order-date">📅 {{ entry.order.date }}</span>
+                </div>
+
+                <div class="order-body">
+                    <!-- Colonne Gauche : Client -->
+                    <div class="column">
+                        <h3>Informations Client</h3>
+                         <div class="info-row">
+                            🪪
+                            <strong>{{ entry.customer.name }}</strong>
+                        </div>
+                        <div class="info-row">
+                            📧
+                            <a href="mailto:{{ entry.customer.email }}" style="color: inherit; text-decoration:none;">{{ entry.customer.email }}</a>
+                        </div>
+                        <div class="info-row">
+                            📞
+                            <span>{{ entry.customer.phone }}</span>
+                        </div>
+                        <div class="info-row">
+                            📍
+                            <span>
+                                {{ entry.customer.address }}<br>
+                                {{ entry.customer.postalzip }} {{ entry.customer.city }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Colonne Droite : Produits -->
+                    <div class="column">
+                        <h3>Panier ({{ entry.total_items }} articles)</h3>
+                        <table class="product-table">
+                            <tbody>
+                                {% for item in entry.products %}
+                                <tr class="product-row">
+                                    <td>
+                                        {{ item.name }}
+                                        <span class="qty-badge">x{{ item.quantity }}</span>
+                                    </td>
+                                    <td>{{ item.price }} €</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        
+                        <div class="card-footer">
+                            <span class="total-label">Total Commande :</span>
+                            <span class="total-price">{{ entry.total_price }} €</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-message">
+                <i class="fas fa-inbox"></i>
+                <span>Aucune commande trouvée.</span>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        2026 SAE5.DevCloud.03 Groupe C.
+    </footer>
+
+</body>
+</html>
